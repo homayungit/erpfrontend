@@ -109,16 +109,17 @@
     "yup": "^0.32.11"
   },
   "devDependencies": {
+    "@craco/craco": "^6.4.5",
     "auto-changelog": "~2.2.1",
     "caniuse-lite": "^1.0.30001651",
     "react-scripts": "^4.0.3"
   },
   "scripts": {
-    "start": "set NODE_OPTIONS=--max_old_space_size=8192 && react-scripts start",
-    "build": "set NODE_OPTIONS=--max_old_space_size=8192 && react-scripts build",
-    "test": "react-scripts test",
+    "start": "set NODE_OPTIONS=--max_old_space_size=8192 && craco start",
+    "build": "set NODE_OPTIONS=--max_old_space_size=8192 && craco build",
+    "test": "craco test",
     "test:cov": "npm test -- --coverage --watchAll=false",
-    "test:debug": "react-scripts --inspect-brk test --runInBand",
+    "test:debug": "craco --inspect-brk test --runInBand",
     "eject": "react-scripts eject",
     "changelog": "auto-changelog --starting-version 3.0.0 --commit-limit false --hide-credit"
   },
