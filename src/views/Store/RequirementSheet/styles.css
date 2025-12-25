@@ -1,0 +1,49 @@
+.css-1ex1afd-MuiTableCell-root {
+  font-family: "Roboto","Helvetica","Arial",sans-serif ;
+  margin-bottom: 0.2rem !important;
+  font-weight: 400 ;
+  font-size: 0.875rem ;
+  line-height: 1.43 ;
+  letter-spacing: 0.01071em ;
+  display: table-cell ;
+  vertical-align: inherit ;
+  border-bottom: 1px solid rgba(224, 224, 224, 1) ;
+  text-align: left ;
+  padding: 0px !important;
+  color: rgba(0, 0, 0, 0.87); 
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip .tooltip-text {
+  visibility: hidden;
+  width: 100px; /* Adjust width as needed */
+  background-color: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position the tooltip above the text */
+  left: 50%;
+  margin-left: -100px; /* Center the tooltip */
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Optional: Add some extra styles for better visibility */
+.tooltip-text {
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+

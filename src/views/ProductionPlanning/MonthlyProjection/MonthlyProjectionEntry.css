@@ -1,0 +1,70 @@
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+.sticky-col {
+  position: -webkit-sticky;
+  position: sticky;
+  background-color: white;
+}
+/* #confProj_table {
+  table-layout: fixed;
+  width: 100%;
+} */
+
+.first-col-expanded {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  left: 0px;
+  text-align: left !important;
+}
+.first-col-collapsed {
+  width: 0px;
+  min-width: 0px;
+  max-width: 0px;
+  left: 0px;
+  text-align: left !important;
+}
+.second-col-expanded {
+  width: auto !important;
+  min-width: auto !important;
+  max-width: auto !important;
+  left: 120px;
+  text-align: left !important;
+}
+.second-col-collapsed {
+  width: auto !important;
+  min-width: auto !important;
+  max-width: auto !important;
+  left: 0px;
+  text-align: left !important;
+}
+
+.first-col {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  left: 0px;
+  text-align: left !important;
+}
+.second-col {
+  width: auto !important;
+  min-width: auto !important;
+  max-width: auto !important;
+  left: 120px;
+  text-align: left !important;
+}
+input:focus {
+  outline: none;
+}
+.table-bordered td,
+.table-bordered th {
+  border: 1px solid rgb(14, 14, 14);
+  width: "20px" !important;
+}

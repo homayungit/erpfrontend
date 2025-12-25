@@ -1,0 +1,25 @@
+
+
+
+hr.style-four {
+    padding: 0;
+    border: none;
+    border-top: medium double #333;
+    color: #333;
+    text-align: center;
+    /* margin: 20px; */
+}
+
+hr.style-four:after {
+    content: "Details Information";
+    display: inline-block;
+    position: relative;
+    top: -0.9em;
+    font-size: 1.35em;
+    /* padding: 0 0.25em; */
+    padding: 0 50px;
+    background: white;
+    border-radius: 4px;
+}
+
+    

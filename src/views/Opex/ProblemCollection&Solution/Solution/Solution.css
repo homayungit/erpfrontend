@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box !important;
+}
+
+.AppSolution {
+  display: flex !important;
+  width: 100% !important;
+  justify-content: space-around !important;
+}
+
+.AppSolution .column {
+  width: 30% !important;
+}
+.AppSolution .column .droppable-col {
+  width: 100% !important;
+  padding: 10px 10px 0 10px !important;
+  border-radius: 7px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 500px !important;
+}
+
+.item {
+  margin-bottom: 10px !important;
+  background-color: gray !important;
+  color: white !important;
+  border: 1px solid white !important;
+  padding: 5px !important;
+  border-radius: 7px !important;
+}
+
+.item.dragging {
+  background-color: coral !important;
+}
+.newClass > thead {
+  display: none;
+}
+
+.newClass > tbody {
+  background-color: mediumturquoise;
+  border: 1px solid black;
+}
+.newClass > tbody > tr > td {
+  border: 1px solid black;
+}
+[data-rbd-droppable-id="todo"] {
+  background-color: blue;
+}
+
+[data-rbd-droppable-id="in-progress"] {
+  background-color: orange;
+}
+
+[data-rbd-droppable-id="done"] {
+  background-color: green;
+}
+
+#DeadlineOver {
+  animation: opacity 2s ease-in-out infinite;
+  opacity: 1;
+  background-color: red !important;
+}
+
+@keyframes opacity {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

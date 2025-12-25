@@ -1,0 +1,7 @@
+.modal-header .close {
+  display: none;
+}
+.modal-content {
+  width: 200% !important;
+  right: 350px !important;
+}

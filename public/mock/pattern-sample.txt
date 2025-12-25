@@ -1,0 +1,4 @@
+Pattern Demo File
+------------------
+This is a mock pattern file placed for demo purposes.
+You can replace it with a real file later (PDF/DXF/ZIP).

@@ -1,0 +1,4 @@
+Booking CAD Demo File
+----------------------
+This is a mock booking CAD file placed for demo purposes.
+You can replace it with a real file later (DXF/PLT/PDF/ZIP).

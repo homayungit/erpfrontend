@@ -1,0 +1,40 @@
+.mytable table, th, td {
+    border: 1px solid black;
+    /* border-radius: 10px; */
+  }
+  table th {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    background: "mediumseagreen" !important
+  }
+  .myInput {
+    height: 20px;
+    width: 100%;
+
+  }
+  tr:hover { background: #1f7cd3 !important; color: #000; }
+
+  .ischeckcl{
+    text-align: "center";
+    background: #1fd31f;
+    color: "black";
+  }
+
+  .isNotcheckcl{
+    text-align: "center";
+    background: "invory";
+    color: "black";
+  }
+ input[type=submit]{
+    background-color: #2804aa;
+    border: none;
+    color: white;
+    text-decoration: none;
+    margin: 4px 2px;
+    cursor: pointer;
+  }
+  .my-modal {
+    width: 50vw ;
+    max-width: 50vw;
+} 

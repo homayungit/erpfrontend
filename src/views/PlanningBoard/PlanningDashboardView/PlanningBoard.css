@@ -1,0 +1,209 @@
+
+.mytable>thead>tr>td, .mytable>thead>tr>th {
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+.mytable>tbody>tr>td, .mytable>tbody>tr>th {
+    padding-left: 25px;
+    padding-right: 2px;
+    padding-top: 10px;
+    padding-bottom: 0px;
+}
+.mytable1>thead>tr>td, .mytable>thead>tr>th {
+    vertical-align: "middle !important";
+    text-align: "center !important";
+    font-size: "20px !important";
+      font-weight: "700 !important";
+      white-space: "nowrap !important";
+}
+.mytable1>tbody>tr>td, .mytable>tbody>tr>th {
+    padding-left: 20px;
+    padding-right: 2px;
+    padding-top: 0px;
+    padding-bottom: 5px;
+    vertical-align: "middle !important";
+    text-align: "center !important";
+    font-size: "15px !important";
+    font-weight: "700 !important";
+    white-space: "nowrap !important";
+}
+/* .mytable>tbody>tr>th,  /
+/ .mytable>tbody>tr>td, /
+/ .mytable>tfoot>tr>td, .mytable>tfoot>tr>th, */
+ /* table.table tbody td {
+    padding-top: 1.1rem !important;
+    padding-bottom: 0rem !important;
+} */
+/* span {
+    position: absolute;
+    z-index: -0;
+    font-size: 10px;
+    letter-spacing: -1px;
+    color: black;
+  } */
+  #contextmenu
+{ 
+    position: absolute !important;
+    display:none;
+    position:absolute;
+    border:1px solid rgb(93, 11, 201);
+    background:rgb(243, 236, 236);
+}
+
+#contextmenu ul
+{
+ 
+    list-style-type:none;
+    padding:5px;
+    margin:0;
+    font-family: unset;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#contextmenu li
+{
+    padding:3px;
+    margin:0;
+    cursor:pointer;
+}
+
+#contextmenu li:hover
+{
+    background-color:rgb(90, 228, 202);
+}
+
+.sticky-col {
+    position: -webkit-sticky;
+    position: sticky;
+    background-color: white;
+  }
+  
+  .first-col {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    left: 0px;
+  }
+  .second-col {
+    width: 50px;
+    min-width: 45px;
+    max-width: 150px;
+    left: 100px;
+  }
+  .linetext {
+    -webkit-writing-mode: vertical-rl;
+    -moz-writing-mode: vertical-rl;
+    -ms-writing-mode: vertical-rl;
+    writing-mode: vertical-rl;
+    width: 10px;
+    -webkit-print-color-adjust: exact;
+    transform: rotate(180deg);
+}
+.spanjob{
+    position: absolute !important;
+    z-index: -0 !important;
+    font-size: 13px;
+    letter-spacing: -1px;
+    color: black;
+    margin-top: -14px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-left: -20px;
+   
+}
+
+  
+  #x {
+      position: relative;
+      float: right;
+      background: red;
+      color: white;
+      top: -10px;
+      right: -10px;
+  }
+  .planDetails {
+    background-color: #836d3efc !important;
+    color: white !important;
+    font-family: revert !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+  }
+
+  .jobDetails {
+    background-color: #072011fc !important;
+    color: white !important;
+    font-family: revert !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+  }
+  .my-modal {
+    width: 90vw ;
+    max-width: 90vw;
+} 
+/* ------------------------added by mahedi--------------------- */
+.my-modal_m {
+  /* width: 90vw ;
+  max-width: 90vw;
+   */
+   max-width: 900px;
+   min-width: 900px;
+   margin: auto;
+} 
+.modal-body_m {
+  min-height: 550px; 
+  max-height: 550px;
+  overflow-y: auto; 
+}
+/* --------------------------------------------- */
+.myInput {
+  width: 100px;
+}
+.loadJob{
+  float: right;
+    height: 26px;
+    width: 92px;
+    padding: 4px;
+    background: #1f3ba5f7 !important;
+    border-radius: 13px;
+}
+#FindChngJob{
+  margin-top: 0px;
+  height: 30px;
+  width: 87px;
+ padding: 0px;
+ float: right;
+}
+.leftRound{
+  border-top-left-radius: 10px ;
+  border-bottom-left-radius: 10px;
+ 
+}
+.rightRound{
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+a.snapchat {
+  position: relative;
+  background: lightgrey;
+
+}
+
+a.snapchat img {
+  position: absolute;
+  opacity: 0;
+  width: 100px;
+  height: 100px;
+  left: 0;
+  top: -20px;
+  transition: opacity .5s, top .5s;
+
+}
+
+a.snapchat:hover img {
+  opacity: 1;
+  top: 20px;
+  z-index: 99999;
+}

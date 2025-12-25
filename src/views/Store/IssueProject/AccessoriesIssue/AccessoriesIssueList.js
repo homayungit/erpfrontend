@@ -1,0 +1,1000 @@
+import React, { useContext, useEffect, useState } from "react";
+import { Fragment } from "react";
+import DataTable from "react-data-table-component";
+import ToastLoad from "src/reusable/ToastLoad";
+import { confirmAlert } from "react-confirm-alert";
+import { toast } from "react-toastify";
+import { useHistory } from "react-router";
+import instance from "src/axios/axiosHeader";
+import GlobalValue from "src/GlobalValue";
+import Grid from "@material-ui/core/Grid";
+import { Controller, useForm } from "react-hook-form";
+import ReportBaseURL from "src/axios/ReportUrl";
+import AppBar from "@material-ui/core/AppBar";
+import Tabs from "@material-ui/core/Tabs";
+import Tab from "@material-ui/core/Tab";
+import TabPanel from "src/reusable/TabPanel";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
+import Select from "react-select";
+
+function GrnIssueList() {
+  const globalValue = useContext(GlobalValue);
+  const history = useHistory();
+
+  const Reset = () => {
+    setRequisitionNo("");
+    if (param1 === 2) {
+      getGridList();
+    } else getApproveList();
+  };
+
+  const AddNew = () => {
+    history.push("/CuttingRoomManagement/CuttingFabricsRequisitionCreate");
+  };
+
+  const { register, control, handleSubmit, errors, reset } = useForm({
+    mode: "onTouched",
+  });
+  const [tableData, setTableData] = useState([]);
+  const [mli, setMli] = useState(null);
+  const [show, setShow] = useState(false);
+  const [value, setValue] = React.useState(0);
+  const [data, setData] = useState({});
+  const [data2, setData2] = useState({});
+  const [requisitionNo, setRequisitionNo] = useState("");
+  const [param1, setparam1] = useState(2);
+  const [isdeletePermit, setIsdeletePermit] = useState(null);
+  const [buyerOption, setBuyerOption] = useState();
+  const [selectedBuyer, setSelectedBuyer] = useState({ label: "", value: 0 });
+
+  const [seasonOption, setSeasonOption] = useState(null);
+  const [selectedSeason, setSelectedSeason] = useState({ label: "", value: 0 });
+
+  const [styleOption, setStyleOption] = useState(null);
+  const [selectedStyle, setSelectedStyle] = useState({ label: "", value: 0 });
+  const [reqOption, setReqOption] = useState();
+  const [selectedReq, setSelectedReq] = useState({ label: "", value: 0 });
+  const [poOption, setPoOption] = useState(null);
+  const [selectedPo, setSelectedPo] = useState({ label: "", value: 0 });
+  const [reqDate, setReqDate] = useState("");
+
+  function a11yProps(index) {
+    return {
+      id: `full-width-tab-${index}`,
+      "aria-controls": `full-width-tabpanel-${index}`,
+    };
+  }
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+  const theme = useTheme();
+
+  const useStyles = makeStyles((theme) => ({
+    root: {
+      backgroundColor: theme.palette.background.paper,
+      width: "1080",
+    },
+  }));
+
+  // const resetTable = () => {
+  //     setTableData([]);
+  // }
+  const inputStyle = {
+    width: "100%",
+    height: "30px",
+    border: "1px solid #ced4da",
+    borderRadius: "0.25rem",
+  };
+  const getOnclickMultiFum = () => {
+    getGridList();
+    setparam1(2);
+    setRequisitionNo("");
+  };
+  const getOnclickMultiFum2 = () => {
+    getApproveList();
+    setparam1(1);
+    setRequisitionNo("");
+  };
+
+  const handleReqReportDetails = (row) => {
+    var Token = localStorage.getItem("token");
+    var src =
+      ReportBaseURL +
+      "StoreRoom/RequisitionAndIssuDetails/RequisitionAndIssuDetails.aspx?";
+    src =
+      src +
+      "tkcnfrce=" +
+      Token +
+      "&RequisitionId=" +
+      row.id +
+      "&Buyerid=" +
+      "0" +
+      "&Seasonid=" +
+      "0";
+    //Create a dynamic iframe here and append this to div tag
+    var iframe =
+      '<iframe id="reportFrame" width="100%" height="800px" scrolling="no" frameborder="0" src="' +
+      src +
+      '" allowfullscreen></iframe>';
+    window.open(src, "_blank");
+    window.focus();
+  };
+
+  // const handleReqReport = (row) => {
+  //   var Token = localStorage.getItem("token");
+  //   var src =
+  //     ReportBaseURL + "StoreRoom/AccessoriesRequisitionAndIssu/RequisitionAndIssu.aspx?";
+  //   src =
+  //     src +
+  //     "tkcnfrce=" +
+  //     Token +
+  //     "&RequisitionId=" +
+  //     row.id +
+  //     "&Buyerid=" +
+  //     "0" +
+  //     "&Seasonid=" +
+  //     "0";
+  //   var iframe =
+  //     '<iframe id="reportFrame" width="100%" height="800px" scrolling="no" frameborder="0" src="' +
+  //     src +
+  //     '" allowfullscreen></iframe>';
+  //   window.open(src, "_blank");
+  //   window.focus();
+  // };
+
+  const handleReqReport = (row) => {
+    var Token = localStorage.getItem("token");
+    var src =
+      ReportBaseURL + "StoreRoom/AccessoriesIssueDetails/AccessoriesIssueDetails.aspx?";
+    src =
+      src +
+      "tkcnfrce=" +
+      Token +
+      "&issueId=" +
+      row.id +
+      "&buyerid=" +
+      "0" +
+      "&seasonid=" +
+      "0"+
+      "&styleid=" +
+      "0"+
+      "&color=" +
+      "0"+
+      "&po=" +
+      "0"+
+      "&buydate=" +
+      "0"+
+      "&itempdmcode=" +
+      "0";
+    var iframe =
+      '<iframe id="reportFrame" width="100%" height="800px" scrolling="no" frameborder="0" src="' +
+      src +
+      '" allowfullscreen></iframe>';
+    window.open(src, "_blank");
+    window.focus();
+  };
+
+  const resetForm = (e) => {
+    setReqDate("");
+    setSelectedReq({ label: "", value: "" });
+    setSelectedBuyer({ label: "", value: "" });
+    setSelectedSeason({ label: "", value: "" });
+    setSelectedStyle({ label: "", value: "" });
+    setSelectedPo({ label: "", value: "" });
+    getGridList("0", "0", "0", "0", "0");
+  };
+
+  const Search = (e) => {
+    var param2 =
+      requisitionNo === undefined ||
+      requisitionNo === "" ||
+      requisitionNo === null
+        ? ""
+        : requisitionNo;
+
+    e.preventDefault();
+    var data = {
+      skip: (page - 1) * countPerPage + 1,
+      take: page * countPerPage,
+    };
+    debugger;
+    if (!param2) {
+      toast.error("Please Enter Requisition No");
+      return;
+    }
+
+    instance
+      .post(
+        `CuttingRoomMagt/MasterGridApproved/?param1=${
+          param1 ? param1 : 2
+        }+&param2=${param2}`,
+        data
+      )
+      .then((res) => {
+        if (param1 === 1) {
+          setData2(res.data.res);
+        } else setData(res.data.res);
+      })
+      .catch((err) => {
+        if (param1 === 1) {
+          setData2({});
+        } else setData({});
+      });
+  };
+
+  const [page, setPage] = useState(1);
+  const countPerPage = 15;
+  const handleClose = () => setShow(false);
+
+  useEffect(() => {
+    getGridList();
+    GetUserDeletepermission();
+    loadBuyerOptions();
+    loadReqOptions();
+  }, [page]);
+
+  const loadReqOptions = (date) => {
+    setSelectedReq({ label: "", value: 0 });
+    setSelectedBuyer({ label: "", value: 0 });
+    setSelectedSeason({ label: "", value: 0 });
+    setSeasonOption([]);
+    setSelectedStyle({ label: "", value: 0 });
+    setStyleOption([]);
+    var d = date == undefined || date == "" ? 0 : date;
+    instance
+      .post(
+        `CuttingRoomMagt/get_reqNo_for_cutting/${encodeURIComponent(
+          d
+        )}/${encodeURIComponent(globalValue.userid)}`
+      )
+      .then((res) => setReqOption(res.data.res));
+  };
+
+  const loadBuyerOptions = () => {
+    instance
+      .post("Common/GetDropDownBuyer")
+      .then((res) => setBuyerOption(res.data.res));
+  };
+
+  const handleChangeBuyer = (val) => {
+    setSelectedSeason({ label: "", value: 0 });
+    setSelectedStyle({ label: "", value: 0 });
+    setStyleOption(null);
+    instance
+      .post(`Common/buyerwiseseason/${encodeURIComponent(val)}`)
+      .then((res) => setSeasonOption(res.data.res));
+  };
+
+  const handleChangeSeason = (season) => {
+    setSelectedStyle({ label: "", value: 0 });
+    var season = season;
+    instance
+      .post(
+        `Common/getStyleBuyerSeason/${encodeURIComponent(
+          selectedBuyer.value
+        )}/${encodeURIComponent(season)}`
+      )
+      .then((res) => setStyleOption(res.data.res));
+  };
+
+  const handleChangeStyle = (style) => {
+    debugger;
+    var req = selectedReq.value == undefined ? "0" : selectedReq.value;
+    instance
+      .post(
+        `CuttingRoomMagt/get_polist_for_cutting_req/${encodeURIComponent(
+          req
+        )}/${encodeURIComponent(selectedBuyer.value)}/${encodeURIComponent(
+          selectedSeason.value
+        )}/${encodeURIComponent(style)}`
+      )
+      .then((res) => setPoOption(res.data.res));
+  };
+
+  const GetUserDeletepermission = async () => {
+    debugger;
+    setIsdeletePermit(null);
+
+    var url = window.location.href.split("#")[1];
+
+    var data = {
+      id: globalValue.userid,
+      menujson: url,
+    };
+    await instance
+      .post("Common/get_user_delete_permission", JSON.stringify(data))
+      .then((res) => {
+        if (res.data.res === "false") {
+          setIsdeletePermit(false);
+        } else {
+          setIsdeletePermit(true);
+        }
+      })
+      .catch((err) => {
+        setIsdeletePermit(null);
+        console.log(err);
+      });
+  };
+
+  const getGridList = (reqId, byr, sgn, styl, po, reqDate) => {
+    var data = {
+      skip: (page - 1) * countPerPage + 1,
+      take: page * countPerPage,
+    };
+    var param1 = reqId == undefined ? 0 : reqId;
+    var param2 = byr == undefined ? 0 : byr;
+    var param3 = sgn == undefined ? 0 : sgn;
+    var param4 = styl == undefined ? 0 : styl;
+    var param5 = po == undefined ? 0 : po;
+    var param6 = reqDate == undefined || reqDate == "" ? 0 : reqDate;
+
+    // console.log(data)
+    debugger;
+    instance
+      .post(
+        "AccessoriesIssue/MasterGridAccessories/?param1=" +
+          param1 +
+          "&param2=" +
+          param2 +
+          "&param3=" +
+          param3 +
+          "&param4=" +
+          param4 +
+          "&param5=" +
+          param5 +
+          "&param6=" +
+          param6,
+        data
+      )
+      .then((res) => {
+        setData(res.data.res);
+        debugger;
+      })
+      .catch((err) => {
+        setData({});
+      });
+  };
+
+  debugger;
+
+  const tableShowHandler = (mli) => {
+    setMli(parseInt(mli));
+    setTableData([]);
+    //loadTableData(mli);
+    setShow(true);
+  };
+
+  const getApproveList = () => {
+    var data1 = {
+      skip: (page - 1) * countPerPage + 1,
+      take: page * countPerPage,
+    };
+    debugger;
+    instance
+      .post(`CuttingRoomMagt/MasterGridApproved/?param1=${1}`, data1)
+      .then((res) => {
+        setData2(res.data.res);
+      })
+      .catch((err) => {
+        setData2({});
+      });
+  };
+
+  const customStyles = {
+    headCells: {
+      style: {
+        // fontSize: "10px",
+        fontSize: "10px",
+        fontWeight: "300",
+        textTransform: "uppercase",
+        backgroundColor: "#3c8dbc",
+        color: "#FFF",
+        // paddingLeft: '0 8px'
+      },
+    },
+  };
+
+  const columns = [
+     { name: "ID", selector: "id", hide: 2000, paddingRight: "3px" },
+    {
+      name: "",
+      paddingLeft: "3px",
+      selector: (row) => (
+        <ul className="list-inline m-0">
+          <li className="list-inline-item">
+            {/* <button
+              className="btn btn-primary rounded-0"
+              onClick={() => handleReqReportDetails(row)}
+              type="button"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Report"
+            >
+              <i className="fa fa-eye"></i> Details
+            </button> */}
+
+            <button
+              // style={{height:"30px"}}
+              className="btn btn-info rounded-0"
+              onClick={() => handleReqReport(row)}
+              type="button"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Report"
+            >
+              <i className="fa fa-eye"></i>
+            </button>
+
+            <button
+              className="btn btn-dark rounded-0"
+            
+              onClick={() => handleIssue(row)}
+              type="button"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Issue"
+            >
+              Issue
+            </button>
+
+            <button
+              className="btn btn-success rounded-0"
+              // disabled={row.isapproved == 1 ? false : true}
+              onClick={() => handleEdit(row)}
+              type="button"
+              data-toggle="tooltip"
+              data-placement="top"
+              title="Edit"
+            >
+              <i className="fa fa-edit"></i>
+            </button>
+          </li>
+        </ul>
+      ),
+      wrap: false,
+      width: "270px",
+      // grow: 10
+    },
+   
+
+    { name: "Req. Date", width: "170px", selector: "reqDate", sortable: true },
+  
+    {
+      name: "Requisition No",
+      width: "180px",
+      wrap: true,
+      selector: "requisitionno",
+      sortable: true,
+    },
+   
+    {
+      name: "Buyer",
+      selector: "buyer",
+      sortable: true,
+      width: "150px",
+      center: true,
+    },
+    { name: "Season", selector: "season", sortable: true },
+    { name: "Style", selector: "style", sortable: true, wrap: true },
+    // { name: "Buydate", selector: "buyDate", sortable: true, },
+    // { name: "Po", selector: "po", sortable: true, wrap: true, grow: 3 },
+    { name: "Color", selector: "color", sortable: true, wrap: true, grow: 2 },
+    { name: "Order QTY", selector: "orderqty", sortable: true, width: "80px" },
+    // { name: "Cut QTY", selector: "cutqty", sortable: true, width: '70px' },
+    {
+      name: "Req. qty(yds)",
+      selector: "cutqty",
+      sortable: true,
+      width: "90px",
+    },
+    {
+      name: "Issue qty(yds)",
+      selector: "issueQty",
+      sortable: true,
+      width: "80px",
+    },
+    {
+      name: "Balance (yds)",
+      selector: "balance",
+      sortable: true,
+      width: "80px",
+    },
+  ];
+  const columns2 = [
+    { name: "ID", selector: "id", hide: 2000 },
+    {
+      name: "Requisition No",
+      selector: "requisitionNo",
+      sortable: true,
+      wrap: true,
+      grow: 3,
+    },
+    {
+      name: "Company",
+      selector: "company",
+      sortable: true,
+      wrap: true,
+      grow: 3,
+    },
+    { name: "Floor", selector: "floor", sortable: true },
+    { name: "Department", selector: "dept", sortable: true },
+    { name: "Buyer", selector: "buyer", sortable: true, wrap: true, grow: 3 },
+    { name: "Season", selector: "season", sortable: true },
+    { name: "Style", selector: "style", sortable: true },
+    { name: "Po", selector: "po", sortable: true, wrap: true, grow: 3 },
+    { name: "Order QTY", selector: "orderQty", sortable: true, grow: 3 },
+    { name: "Cut QTY", selector: "cutQty", sortable: true, grow: 3 },
+    { name: "Total Cut", selector: "totalCut", sortable: true, grow: 3 },
+    { name: "Balance", selector: "balance", sortable: true, grow: 3 },
+    {
+      name: "Action",
+      selector: (row) => (
+        <button
+          style={{ width: "50px" }}
+          className="btn btn-info  rounded-0"
+          onClick={() => handleReqReport(row.id)}
+          type="button"
+          data-toggle="tooltip"
+          data-placement="top"
+          title="View"
+        >
+          <i className="fa fa-eye"></i>
+        </button>
+      ),
+    },
+  ];
+
+  const handleDelete = (row) => {
+    confirmAlert({
+      customUI: ({ onClose }) => {
+        return (
+          <div className="alert alert-success">
+            <h1>Are you sure?</h1>
+            <p>You want to delete this record?</p>
+            <button className="btn btn-danger" onClick={onClose}>
+              No
+            </button>{" "}
+            <button
+              className="btn btn-success"
+              onClick={() => {
+                instance
+                  .post(
+                    "CuttingRoomMagt/DeleteMaster",
+                    JSON.stringify({ ...row, ...globalValue })
+                  )
+                  .then((res) => {
+                    if (res) {
+                      debugger;
+                      toast.success("SuccessFully Deleted");
+                      getGridList();
+                    }
+                  })
+                  .catch((error) => console.log(error))
+                  .finally();
+                onClose();
+              }}
+            >
+              Yes, Delete it!
+            </button>
+          </div>
+        );
+      },
+    });
+  };
+
+  const handleEdit = (row) => {
+    history.push({
+      pathname: "/store/accessories/issue-edit/" + row.id,
+    });
+  };
+
+  const handleIssue = (row) => {
+    history.push({
+      pathname: "/store/accessories/issue-create/" + row.id,
+    });
+  };
+
+  return (
+    <Fragment>
+      {/* <div className="col-md-2">
+          <button
+            id="btnAddNew"
+            className="btn btn-primary"
+            type="button"
+            onClick={AddNew}
+          >
+            <i className="fa fa-plus-circle"></i> Add New
+          </button>
+        </div> */}
+      <ToastLoad />
+      <div className="GridDiv" id="GridDiv">
+        <div className="card">
+          <div>
+            <div
+              className="card-body"
+              style={{ backgroundColor: "#b6e2b6", paddingTop: "5px" }}
+            >
+              <div className="form-row pt-2">
+                <div className="form-group col-md-3">
+                  <div className="row">
+                    <div className="col-md-4 text-right">
+                      <label className="control-label">Requisition Date:</label>
+                    </div>
+                    <div className="col-md-8">
+                      <input
+                        type="date"
+                        style={inputStyle}
+                        name="reqDate"
+                        id="reqDreqDateate"
+                        value={reqDate}
+                        onChange={(e) => {
+                          setReqDate(e.target.value);
+                          getGridList(0, 0, 0, 0, 0, e.target.value);
+                          setSelectedReq({ label: "", value: 0 });
+                          setSelectedBuyer({ label: "", value: 0 });
+                          setSelectedSeason({ label: "", value: 0 });
+                          setSelectedStyle({ label: "", value: 0 });
+                          setSelectedPo({ label: "", value: 0 });
+                        }}
+                        ref={register}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="form-group col-md-3">
+                  <div className="row">
+                    <div className="col-md-4 text-right">
+                      <label className="control-label">Requisition No:</label>
+                    </div>
+                    <div className="col-md-8">
+                      <Controller
+                        render={() => (
+                          <Select
+                            styles={{
+                              menu: (provided) => ({
+                                ...provided,
+                                zIndex: 9999,
+                              }),
+                            }}
+                            options={reqOption}
+                            onChange={(e) => {
+                              setSelectedReq({
+                                label: e.label,
+                                value: e.value,
+                              });
+                              getGridList(e.value, 0, 0, 0, 0, reqDate);
+                              setSelectedBuyer({ label: "", value: 0 });
+                              setSelectedSeason({ label: "", value: 0 });
+                              setSelectedStyle({ label: "", value: 0 });
+                              setSelectedPo({ label: "", value: 0 });
+                            }}
+                            value={{
+                              value: selectedReq.value,
+                              label: selectedReq.label,
+                            }}
+                          />
+                        )}
+                        name="buyerid"
+                        control={control}
+                        ref={register({ required: true })}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="form-group col-md-3">
+                  <div className="row">
+                    <div className="col-md-4 text-right">
+                      <label className="control-label">Buyer:</label>
+                    </div>
+                    <div className="col-md-8">
+                      <Controller
+                        render={() => (
+                          <Select
+                            styles={{
+                              menu: (provided) => ({
+                                ...provided,
+                                zIndex: 9999,
+                              }),
+                            }}
+                            options={buyerOption}
+                            onChange={(e) => {
+                              handleChangeBuyer(e.value);
+                              setSelectedBuyer({
+                                label: e.label,
+                                value: e.value,
+                              });
+                              getGridList(
+                                selectedReq.value,
+                                e.value,
+                                0,
+                                0,
+                                0,
+                                reqDate
+                              );
+                              setSelectedSeason({ label: "", value: 0 });
+                              setSelectedStyle({ label: "", value: 0 });
+                              setSelectedPo({ label: "", value: 0 });
+                              // loadDataList(
+                              //   e.value,
+                              //   0,
+                              //   0,
+                              //   fromdate,
+                              //   selectedReq.value
+                              // );
+                            }}
+                            value={{
+                              value: selectedBuyer.value,
+                              label: selectedBuyer.label,
+                            }}
+                          />
+                        )}
+                        name="buyerid"
+                        control={control}
+                        ref={register({ required: true })}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="form-group col-md-3">
+                  <div className="form-horizontal">
+                    <div className="row form-group">
+                      <label className="col-md-4  control-label">Season:</label>
+                      <div className="col-md-8">
+                        <Controller
+                          control={control}
+                          name="seasonid"
+                          render={() => (
+                            <Select
+                              styles={{
+                                menu: (provided) => ({
+                                  ...provided,
+                                  zIndex: 9999,
+                                }),
+                              }}
+                              options={seasonOption}
+                              onChange={(e) => {
+                                setSelectedSeason({
+                                  label: e.label,
+                                  value: e.value,
+                                });
+                                handleChangeSeason(e.value);
+                                getGridList(
+                                  selectedReq.value,
+                                  selectedBuyer.value,
+                                  e.value,
+                                  0,
+                                  0,
+                                  reqDate
+                                );
+
+                                setSelectedStyle({ label: "", value: 0 });
+                                setSelectedPo({ label: "", value: 0 });
+                                // loadDataList(
+                                //   selectedBuyer.value,
+                                //   e.value,
+                                //   0,
+                                //   fromdate,
+                                //   selectedReq.value
+                                // );
+                              }}
+                              value={{
+                                value: selectedSeason.value,
+                                label: selectedSeason.label,
+                              }}
+                            />
+                          )}
+                          ref={register}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="form-group col-md-3">
+                  <div className="form-horizontal">
+                    <div className="row form-group">
+                      <label className="col-md-4  control-label">Style :</label>
+                      <div className="col-md-8">
+                        <Controller
+                          control={control}
+                          name="seasonid"
+                          render={() => (
+                            <Select
+                              styles={{
+                                menu: (provided) => ({
+                                  ...provided,
+                                  zIndex: 9999,
+                                }),
+                              }}
+                              options={styleOption}
+                              onChange={(e) => {
+                                setSelectedStyle({
+                                  label: e.label,
+                                  value: e.value,
+                                });
+                                handleChangeStyle(e.value);
+                                getGridList(
+                                  selectedReq.value,
+                                  selectedBuyer.value,
+                                  selectedSeason.value,
+                                  e.value,
+                                  0,
+                                  reqDate
+                                );
+
+                                setSelectedPo({ label: "", value: 0 });
+                                // loadDataList(
+                                //   selectedBuyer.value,
+                                //   selectedSeason.value,
+                                //   e.value,
+                                //   fromdate,
+                                //   selectedReq.value
+                                // );
+                              }}
+                              value={{
+                                value: selectedStyle.value,
+                                label: selectedStyle.label,
+                              }}
+                            />
+                          )}
+                          ref={register}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="form-group col-md-3">
+                  <div className="form-horizontal">
+                    <div className="row form-group">
+                      <label className="col-md-4  control-label">Po :</label>
+                      <div className="col-md-8">
+                        <Controller
+                          control={control}
+                          name="seasonid"
+                          render={() => (
+                            <Select
+                              styles={{
+                                menu: (provided) => ({
+                                  ...provided,
+                                  zIndex: 9999,
+                                }),
+                              }}
+                              options={poOption}
+                              onChange={(e) => {
+                                setSelectedPo({
+                                  label: e.label,
+                                  value: e.value,
+                                });
+                                getGridList(
+                                  selectedReq.value,
+                                  selectedBuyer.value,
+                                  selectedSeason.value,
+                                  selectedStyle.value,
+                                  e.label,
+                                  reqDate
+                                );
+                                // loadDataList(
+                                //   selectedBuyer.value,
+                                //   selectedSeason.value,
+                                //   e.value,
+                                //   fromdate,
+                                //   selectedReq.value
+                                // );
+                              }}
+                              value={{
+                                value: selectedPo.value,
+                                label: selectedPo.label,
+                              }}
+                            />
+                          )}
+                          ref={register}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="form-group col-md-2">
+                  <div className="pull-left" style={{ marginRight: "1.5em" }}>
+                    <button className="btn btn-danger" onClick={resetForm}>
+                      <i className="fa fa-repeat"> </i> Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+              {/* <div className="form-row pt-2">
+                <div className="form-group col-md-12">
+                  <div className="pull-right" style={{ marginRight: "1.5em" }}>
+                    <button className="btn btn-danger" onClick={resetForm}>
+                      <i className="fa fa-repeat"> </i> Reset
+                    </button>
+                  </div>
+                </div>
+              </div> */}
+            </div>
+          </div>
+        </div>
+        <br />
+        {/* <AppBar position="static" color="default">
+                    <Tabs
+                        value={value}
+                        onChange={handleChange}
+                        indicatorColor="primary"
+                        textColor="primary"
+                        // variant="fullWidth"
+                        aria-label="full width tabs example"
+                    >
+                        <Tab label="All List" {...a11yProps(0)}
+                            onClick={getOnclickMultiFum}
+                        />
+                        <Tab
+                            label="Approved List"
+                            {...a11yProps(1)}
+                            onClick={getOnclickMultiFum2}
+                        />
+                    </Tabs>
+                </AppBar> */}
+        <TabPanel
+          overflowY="hidden"
+          value={value}
+          index={0}
+          dir={theme.direction}
+        >
+          <h5 className="mt-2 mb-2">All List</h5>
+          <Grid overflowY="hidden" container spacing={1}>
+            <Grid item xs={12}>
+              <DataTable
+                style={{ overflow: "scroll" }}
+                //title="Process Bulletin List"
+                columns={columns}
+                data={data.items}
+                highlightOnHover
+                pagination
+                paginationServer
+                paginationTotalRows={data.totalCount}
+                paginationPerPage={countPerPage}
+                touchScrollEnabled={true}
+                paginationComponentOptions={{
+                  noRowsPerPage: true,
+                }}
+                onChangePage={(page) => setPage(page)}
+                customStyles={customStyles}
+                noHeader={true}
+              />
+              <br />
+            </Grid>
+          </Grid>
+        </TabPanel>
+        <TabPanel value={value} index={1} dir={theme.direction}>
+          <h5 className="mt-2">Approved List</h5>
+          <Grid container spacing={1}>
+            <Grid item xs={12}>
+              <DataTable
+                style={{ overflow: "hidden" }}
+                title="Process Bulletin List"
+                columns={columns2}
+                data={data2.items}
+                highlightOnHover
+                pagination
+                paginationServer
+                paginationTotalRows={data2.totalCount}
+                paginationPerPage={countPerPage}
+                touchScrollEnabled={true}
+                paginationComponentOptions={{
+                  noRowsPerPage: true,
+                }}
+                onChangePage={(page) => setPage(page)}
+                customStyles={customStyles}
+                noHeader={true}
+              />
+              <br />
+            </Grid>
+          </Grid>
+        </TabPanel>
+      </div>
+    </Fragment>
+  );
+}
+
+export default GrnIssueList;

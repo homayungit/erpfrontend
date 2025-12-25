@@ -1,0 +1,148 @@
+
+.mytable>thead>tr>td, .mytable>thead>tr>th {
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+.mytable>tbody>tr>td, .mytable>tbody>tr>th {
+    padding-left: 25px;
+    padding-right: 2px;
+    padding-top: 10px;
+    padding-bottom: 0px;
+}
+.mytable1>thead>tr>td, .mytable>thead>tr>th {
+    vertical-align: "middle !important";
+    text-align: "center !important";
+    font-size: "20px !important";
+      font-weight: "700 !important";
+      white-space: "nowrap !important";
+}
+.mytable1>tbody>tr>td, .mytable>tbody>tr>th {
+    padding-left: 20px;
+    padding-right: 2px;
+    padding-top: 0px;
+    padding-bottom: 5px;
+    vertical-align: "middle !important";
+    text-align: "center !important";
+    font-size: "15px !important";
+    font-weight: "700 !important";
+    white-space: "nowrap !important";
+}
+/* .mytable>tbody>tr>th,  /
+/ .mytable>tbody>tr>td, /
+/ .mytable>tfoot>tr>td, .mytable>tfoot>tr>th, */
+ /* table.table tbody td {
+    padding-top: 1.1rem !important;
+    padding-bottom: 0rem !important;
+} */
+/* span {
+    position: absolute;
+    z-index: -0;
+    font-size: 10px;
+    letter-spacing: -1px;
+    color: black;
+  } */
+ 
+
+
+  
+  .mytable .first-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 0px;
+    position: -webkit-sticky;
+    position: sticky;
+
+  }
+  .mytable .second-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 60px;
+    position: -webkit-sticky;
+    position: sticky;
+  }
+  .mytable .third-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 120px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable .fourth-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 180px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable .fifth-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 240px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable  .sixth-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 300px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable  .seventh-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 360px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable  .eighth-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 420px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable .ninth-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 480px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  .mytable .tenth-col {
+    width: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    left: 540px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+
+  .mytable .eleventh-col {
+    width: 60px;
+    min-width: 60px;
+    max-width: 60px;
+    left: 640px;
+    position: -webkit-sticky;
+    position: sticky;
+  } 
+  
+  .topics tr { line-height: 0px !important; }
+
+
+  .topics td {
+    white-space: nowrap; /* Prevents text from wrapping */
+    overflow: hidden; /* Hides overflowing text */
+    text-overflow: ellipsis; /* Adds ellipsis (...) if text overflows */
+  }

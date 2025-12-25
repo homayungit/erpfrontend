@@ -1,0 +1,37 @@
+.c-sidebar-nav-dropdown-items {
+  background-color: #093947;
+  font-size: 18px; /*medium  shahir*/
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+.c-active {
+  background-color: darkslateblue;
+}
+.c-active a {
+  background-color: rgb(61, 139, 106);
+}
+.Child {
+  background: #1ca95b !important;
+  display:inline-block;
+  text-align: center;
+  width: 99%;
+  font-size: 14px;
+  font-weight: bold;
+  height: 25px;
+  padding-top: 3px;
+  margin: 0px 0px 0px 3px;
+}
+.Child  a {
+  padding-top: 5px;
+}
+
+.Sub_Child {
+  background: darkorange;
+  display: inline-block;
+  text-align: center;
+  width: 99%;
+  font-size: 12px;
+  font-weight: bold;
+  height: 25px;
+  padding-top: 3px;
+  margin: 0px 0px 0px 2px;
+}

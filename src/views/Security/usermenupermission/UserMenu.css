@@ -1,0 +1,12 @@
+
+
+  .collapsing {
+    -webkit-transition-delay: 0.5s;
+    transition-delay: 0.5s;
+    transition: height 0.5s ease;
+  }
+  
+    
+   
+   
+   

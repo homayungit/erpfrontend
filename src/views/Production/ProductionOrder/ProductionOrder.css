@@ -1,0 +1,80 @@
+.excel {
+  display: flex;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  font-size: 90%;
+  color: #333;
+  justify-content: center;
+}
+
+.ant-table.ant-table-bordered .ant-table-thead > tr:nth-of-type(2) > th {
+  border-right: 1px solid transparent;
+  background: white;
+}
+
+.ant-table.ant-table-bordered
+  .ant-table-thead
+  > tr:nth-of-type(2)
+  > th:last-of-type {
+  border-right: 1px solid #f0f0f0;
+  font-size: 90% !important;
+}
+.ant-table-cell {
+  font-size: 90%;
+}
+.ant-table-tbody > tr > td,
+.ant-table tfoot > tr > th,
+.ant-table tfoot > tr > td {
+  position: relative;
+  padding: 1px 16px !important;
+  overflow-wrap: break-word;
+}
+.flex-container {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  width: auto;
+  -ms-box-orient: horizontal;
+
+  display: -moz-flex;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.wrap {
+  -webkit-flex-wrap: wrap !important;
+  flex-wrap: wrap !important;
+}
+
+.flex-item {
+  padding: 5px !important;
+  width: 500px !important;
+  height: auto !important;
+}
+ul.wrap {
+  list-style-type: none !important;
+}
+.css-17yibpu-MuiTab-wrapper {
+  font-weight: bold;
+  font-family: revert;
+  font-size: medium;
+}
+.btn {
+  font-size: 12px !important;
+}
+/* table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td,
+th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+} */
