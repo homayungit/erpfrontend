@@ -21,7 +21,7 @@ import '../node_modules/font-awesome/css/font-awesome.min.css';
 import 'react-toastify/dist/ReactToastify.css';
 import '../node_modules/@material-ui/styled-engine/index'; 
 import '@fortawesome/fontawesome-free/css/all.min.css';
-import 'bootstrap-css-only/css/bootstrap.min.css';
+// Removed duplicate: 'bootstrap-css-only/css/bootstrap.min.css' - already imported above
 import 'mdbreact/dist/css/mdb.css';
 import './react-select.css';
 React.icons = icons
